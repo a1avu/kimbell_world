@@ -7,6 +7,10 @@ section: "wargame"
 tags: ["Dreamhack", "BOF", "little-endian"]
 excerpt: "문제를 확인해보면 scanf를 받고 해당하는 값을 `local_38`에 저장한다. 이후 `local_18`의 값이 `0x13371337` 이면 플래그를 뱉는다고 한다."
 readingTime: 2
+tier: ["bronze4"]
+categories: ["Wargame", "#System-Hacking"]
+mermaid: true
+draft: false
 ---
 
 ## **1. 문제 설명**

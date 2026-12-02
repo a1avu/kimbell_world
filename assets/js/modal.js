@@ -40,29 +40,16 @@
     });
   }
 
-  // 태그는 고정 타이틀바(카테고리/제목/페이지 열기/닫기)를 건드리지 않고
-  // 본문 맨 위에 둔다 — 본문과 같이 스크롤되고 타이틀바 높이도 그대로 유지된다.
-  function buildTagList(tags) {
-    if (!tags || tags.length === 0) return null;
-    var ul = document.createElement("ul");
-    ul.className = "post-tags";
-    ul.setAttribute("aria-label", "태그");
-    tags.forEach(function (tag) {
-      var li = document.createElement("li");
-      li.className = "post-tags__item";
-      li.textContent = tag;
-      ul.appendChild(li);
-    });
-    return ul;
-  }
-
-  function setContent(meta, bodyHtml) {
+  // props: PostProps.parse()가 돌려준 속성 목록. 고정 타이틀바
+  // (카테고리/제목/페이지 열기/닫기)는 그대로 두고 본문 맨 위에 붙여서
+  // 본문과 함께 스크롤되게 한다.
+  function setContent(meta, bodyHtml, props) {
     categoryEl.textContent = meta.category || "";
     titleEl.textContent = meta.title || "";
     openPageEl.href = "#" + meta.slug;
     bodyEl.innerHTML = bodyHtml;
-    var tagList = buildTagList(meta.tags);
-    if (tagList) bodyEl.insertBefore(tagList, bodyEl.firstChild);
+    var propsEl = window.PostProps ? window.PostProps.build(props) : null;
+    if (propsEl) bodyEl.insertBefore(propsEl, bodyEl.firstChild);
     enhanceCodeBlocks();
     bodyEl.scrollTop = 0;
   }

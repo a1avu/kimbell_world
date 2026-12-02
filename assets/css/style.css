@@ -879,28 +879,64 @@ a {
   font-size: .9em;
 }
 
-/* 태그 칩 (포스트 모달 본문 + 아카이브 상세 공통).
-   카테고리 칩이 violet을 쓰고 있어서 태그는 중립 톤으로 둔다 — 카테고리와
-   헷갈리지 않고 "한 화면에 강한 강조색 2개" 규칙도 유지된다. 선택자에 요소명을
-   붙인 건 .modal__body ul/li 규칙과 특정도를 맞춰 이 블록(뒤에 옴)이 이기게
-   하려는 것이다 (모달 본문 안에 들어가기 때문). */
-ul.post-tags {
+/* 글 속성 블록 (포스트 모달 본문 + 아카이브 상세 공통).
+   노트의 옵시디언 속성 패널 내용을 그대로 보여주는 작은 패널. 값이 배열인
+   속성(tags, tier 등)은 칩으로, 스칼라는 텍스트로 렌더링한다.
+   카테고리 칩이 violet을 쓰고 있어서 여기 칩은 중립 톤으로 둬서 카테고리와
+   헷갈리지 않게 하고, "한 화면에 강한 강조색 2개" 규칙도 유지한다. */
+.post-props {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 14px;
+  align-items: baseline;
+  margin: 0 0 1.6em;
+  padding: 12px 14px;
+  border: 1px solid var(--border-mid);
+  background: rgba(26, 33, 50, .04);
+}
+
+.post-props__key {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.post-props__value {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 1.4em;
-  padding: 0;
-  list-style: none;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-main);
 }
 
-li.post-tags__item {
-  margin: 0;
-  padding: 3px 8px;
+.post-props__chip {
+  padding: 2px 8px;
   font-family: var(--font-pixel);
   font-size: 11px;
   line-height: 1.5;
   color: var(--text-muted);
   border: 1px solid var(--border-mid);
+}
+
+/* 390px에서는 라벨 열이 본문을 너무 좁히므로 위아래로 쌓는다. */
+@media (max-width: 480px) {
+  .post-props {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .post-props__value {
+    margin-bottom: 6px;
+  }
+
+  .post-props__value:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .code-block {

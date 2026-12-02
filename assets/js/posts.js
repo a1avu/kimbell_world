@@ -128,7 +128,8 @@
       .then(function (raw) {
         var body = cleanWikilinks(stripFrontmatter(raw));
         var html = marked.parse(body);
-        window.PostModal.setContent(post, html);
+        var props = window.PostProps ? window.PostProps.parse(raw) : [];
+        window.PostModal.setContent(post, html, props);
         window.PostModal.open(triggerEl);
         if (options && options.pushHistory) {
           history.pushState({ slug: slug }, "", "#" + slug);

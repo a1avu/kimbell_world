@@ -244,6 +244,8 @@ function parseYamlScalar(value) {
       return t.startsWith('"') && t.endsWith('"') ? t.slice(1, -1) : t;
     });
   }
+  if (value === "true") return true;
+  if (value === "false") return false;
   if (/^-?\d+$/.test(value)) return parseInt(value, 10);
   return value;
 }
@@ -257,8 +259,21 @@ function yamlArray(arr) {
   return "[" + arr.map(yamlString).join(", ") + "]";
 }
 
+// 블로그가 직접 쓰는 필드. 이 목록에 없는 속성은 "글쓴이가 옵시디언 속성
+// 패널에 적은 것"으로 보고 아래에서 그대로 보존한다.
+const SCHEMA_FIELDS = [
+  "slug", "title", "date", "category", "section", "group",
+  "tags", "excerpt", "readingTime",
+];
+
+function yamlValue(value) {
+  if (Array.isArray(value)) return yamlArray(value);
+  if (typeof value === "boolean" || typeof value === "number") return String(value);
+  return yamlString(value);
+}
+
 function serializeFrontmatter(fields) {
-  return (
+  let out =
     "---\n" +
     `slug: ${yamlString(fields.slug)}\n` +
     `title: ${yamlString(fields.title)}\n` +
@@ -268,9 +283,19 @@ function serializeFrontmatter(fields) {
     (fields.group ? `group: ${yamlString(fields.group)}\n` : "") +
     `tags: ${yamlArray(fields.tags)}\n` +
     `excerpt: ${yamlString(fields.excerpt)}\n` +
-    `readingTime: ${fields.readingTime}\n` +
-    "---\n"
-  );
+    `readingTime: ${fields.readingTime}\n`;
+
+  // tier처럼 블로그 스키마에 없는 속성은 예전엔 여기서 조용히 떨어져서
+  // `node scripts/build-index.js` 한 번만 돌아도 파일에서 사라졌다. 이제는
+  // 파일에 적힌 순서대로 뒤에 붙여 보존한다 — post-props.js가 이걸 읽어
+  // 글 상세에 속성 블록으로 출력한다. 배열은 인라인(["a","b"])으로 써서
+  // 다음 빌드에 같은 값으로 다시 파싱되고(= 재빌드가 멱등) 유지된다.
+  for (const key of Object.keys(fields)) {
+    if (SCHEMA_FIELDS.indexOf(key) !== -1) continue;
+    out += `${key}: ${yamlValue(fields[key])}\n`;
+  }
+
+  return out + "---\n";
 }
 
 // --- 새 파일용 기본값 ---
