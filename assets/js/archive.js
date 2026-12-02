@@ -288,6 +288,22 @@
     return "posts/" + post.path.split("/").map(encodeURIComponent).join("/");
   }
 
+  // modal.js의 같은 이름 함수와 동일한 마크업을 만든다(.post-tags 스타일 공용).
+  // 두 오버레이가 서로 독립적인 IIFE라 cleanWikilinks처럼 여기서도 따로 둔다.
+  function buildTagList(tags) {
+    if (!tags || tags.length === 0) return null;
+    var ul = document.createElement("ul");
+    ul.className = "post-tags";
+    ul.setAttribute("aria-label", "태그");
+    tags.forEach(function (tag) {
+      var li = document.createElement("li");
+      li.className = "post-tags__item";
+      li.textContent = tag;
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
   function renderDetail(post) {
     detailEl.innerHTML = '<p class="archive__loading">불러오는 중...</p>';
     fetch(postUrl(post))
@@ -320,6 +336,8 @@
 
         wrapper.appendChild(meta);
         wrapper.appendChild(title);
+        var tagList = buildTagList(post.tags);
+        if (tagList) wrapper.appendChild(tagList);
         wrapper.appendChild(bodyWrap);
 
         detailEl.innerHTML = "";

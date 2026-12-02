@@ -191,13 +191,45 @@ function parseFrontmatter(raw) {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
   if (!m) return null;
   const fields = {};
-  for (const line of m[1].split("\n")) {
-    const fm = line.match(/^(\w+):\s*(.*)$/);
+  const lines = m[1].split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const fm = lines[i].match(/^(\w+):\s*(.*)$/);
     if (!fm) continue;
     const [, key, rawValue] = fm;
-    fields[key] = parseYamlScalar(rawValue.trim());
+    const value = rawValue.trim();
+
+    // 옵시디언 Properties UI는 배열을 인라인(["a","b"])이 아니라 블록 리스트로 쓴다:
+    //   tags:
+    //     - Dreamhack
+    //     - "#little-endian"
+    // 예전에는 "tags:" 줄만 읽고 값이 ""가 돼서 뒤따르는 항목이 조용히
+    // 사라졌다. 값이 비어 있으면 바로 뒤의 "- 항목" 줄들을 모아 배열로 만든다.
+    // 뒤에 리스트가 없으면 종전처럼 빈 문자열로 남긴다.
+    if (value === "") {
+      const items = [];
+      while (i + 1 < lines.length) {
+        const li = lines[i + 1].match(/^\s*-\s+(.*)$/);
+        if (!li) break;
+        items.push(parseYamlScalar(li[1].trim()));
+        i++;
+      }
+      fields[key] = items.length ? items : "";
+      continue;
+    }
+
+    fields[key] = parseYamlScalar(value);
   }
   return { fields, body: raw.slice(m[0].length) };
+}
+
+// 옵시디언에서는 태그를 "#little-endian"처럼 # 붙여 쓰는 경우가 많다. 블로그
+// 태그 칩에는 그 값이 그대로 노출되므로 선행 #을 떼고 빈 항목은 버린다.
+// 배열이 아닌 값(파싱 실패/미지정)은 빈 배열로 떨어뜨린다.
+function normalizeTags(tags) {
+  if (!Array.isArray(tags)) return [];
+  return tags
+    .map((t) => String(t).trim().replace(/^#+/, "").trim())
+    .filter((t) => t.length > 0);
 }
 
 function parseYamlScalar(value) {
@@ -319,7 +351,7 @@ function processFile(relPath) {
         `category("${fields.category}")가 실제 폴더명("${folderCategory}")과 다름 — frontmatter 값을 그대로 사용`
       );
     }
-    if (!fields.tags) fields.tags = [];
+    fields.tags = normalizeTags(fields.tags);
   } else {
     // frontmatter가 아예 없는 새 원본 노트: 처음부터 생성 + 이미지 임베드 변환
     warnings.push("frontmatter 없음 -> 새로 생성");
