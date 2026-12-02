@@ -91,6 +91,35 @@ function cleanWikilinks(markdown) {
     .join("\n");
 }
 
+// --- excerpt 전용: 이미지만 있는 줄 제거 ---
+// 노트가 헤딩 바로 뒤에 스크린샷부터 붙이는 구조(문제 풀이 노트 등)에서는
+// makeExcerpt가 그 이미지 블록을 "진짜 내용" 블록으로 잡아버려서 excerpt가
+// "Pasted image 2026....png" 같은 파일명이 된다. excerpt 계산용 사본에서만
+// 이미지 단독 줄을 걷어내서 첫 문장이 잡히게 한다 — 저장되는 본문과
+// readingTime 계산에는 영향이 없다. 코드펜스 내부는 보존한다.
+function stripImageOnlyLines(markdown) {
+  let inFence = false;
+  let fenceMarker = null;
+  return markdown
+    .split("\n")
+    .filter((line) => {
+      const m = line.match(/^\s*(```|~~~)/);
+      if (m) {
+        if (!inFence) {
+          inFence = true;
+          fenceMarker = m[1];
+        } else if (m[1] === fenceMarker) {
+          inFence = false;
+          fenceMarker = null;
+        }
+        return true;
+      }
+      if (inFence) return true;
+      return !/^\s*(!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]*\))\s*$/.test(line);
+    })
+    .join("\n");
+}
+
 // --- 이미지 임베드 변환: ![[파일명|너비]] -> ![](assets/images/posts/파일명) ---
 
 function convertImageEmbeds(raw) {
@@ -305,7 +334,7 @@ function processFile(relPath) {
   }
 
   const rawBodyForReadingTime = body;
-  const cleanBodyForExcerpt = cleanWikilinks(body);
+  const cleanBodyForExcerpt = cleanWikilinks(stripImageOnlyLines(body));
 
   fields.readingTime = makeReadingTime(rawBodyForReadingTime);
   fields.excerpt = makeExcerpt(cleanBodyForExcerpt);

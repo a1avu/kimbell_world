@@ -5,7 +5,7 @@ date: 2026-07-20
 category: "웹해킹"
 section: "wargame"
 tags: []
-excerpt: "소스코드에 다음과 같은게 있어서 확인해봄 Pasted image 20260720173242.png 살짝 Path travelsal 같은 느낌으로 ../../../ 이거 이용해서…"
+excerpt: "소스코드에 다음과 같은게 있어서 확인해봄 살짝 Path travelsal 같은 느낌으로 ../../../ 이거 이용해서 url 인코딩해서 읽으면 됨…"
 readingTime: 6
 ---
 

@@ -5,7 +5,7 @@ date: 2026-07-21
 category: "리눅스"
 section: "OSCP"
 tags: []
-excerpt: "default credential `admin:admin`로 로그인하니까 접속됨 ㅋㅋㅋ Pasted image 20260717145514.png ##### Interesting…"
+excerpt: "default credential `admin:admin`로 로그인하니까 접속됨 ㅋㅋㅋ ##### Interesting Services 80포트 -> nmap 결과에…"
 readingTime: 5
 ---
 

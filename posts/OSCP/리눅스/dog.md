@@ -5,7 +5,7 @@ date: 2026-07-21
 category: "리눅스"
 section: "OSCP"
 tags: []
-excerpt: "그리고 gobuster 결과가 개많이 나왔음 Pasted image 20260721145818.png ##### Initial Foothold 벡터: 노출된 `.git` →…"
+excerpt: "그리고 gobuster 결과가 개많이 나왔음 ##### Initial Foothold 벡터: 노출된 `.git` → 크레덴셜 탈취 → CMS 로그인 → 인증 후 RCE로 웹쉘…"
 readingTime: 6
 ---
 
