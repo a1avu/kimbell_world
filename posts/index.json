@@ -1,5 +1,19 @@
 [
   {
+    "slug": "addition-quiz",
+    "title": "Dreamhack Addition Quiz",
+    "date": "2026-12-15",
+    "category": "시스템해킹",
+    "section": "wargame",
+    "path": "wargame/시스템해킹/addition-quiz.md",
+    "tags": [
+      "Dreamhack",
+      "pwntools"
+    ],
+    "excerpt": "문제 확인 시에 rand 값의 + 값을 50번 맞추면 플래그를 뱉는다고 한다.",
+    "readingTime": 2
+  },
+  {
     "slug": "smart-farmer",
     "title": "Dreamhack Smart Farmer",
     "date": "2026-12-02",
