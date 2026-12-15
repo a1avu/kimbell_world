@@ -1,5 +1,19 @@
 [
   {
+    "slug": "flag-shop",
+    "title": "Dreamhack Flag Shop",
+    "date": "2026-12-16",
+    "category": "시스템해킹",
+    "section": "wargame",
+    "path": "wargame/시스템해킹/flag-shop.md",
+    "tags": [
+      "Dreamhack",
+      "pwntools"
+    ],
+    "excerpt": "문제를 확인해보면 25초 안에 랜덤으로 나오는 flag를 맞추면 된다고한다. -> 얘 역시 간단하게 pwntools를 연습해 볼 수 있는 문제이다.",
+    "readingTime": 3
+  },
+  {
     "slug": "addition-quiz",
     "title": "Dreamhack Addition Quiz",
     "date": "2026-12-15",
