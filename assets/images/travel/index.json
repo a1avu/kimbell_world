@@ -191,6 +191,22 @@
     ]
   },
   {
+    "country": "turkey",
+    "folder": "Turkey",
+    "flag": "🇹🇷",
+    "cover": "1.jpg",
+    "photos": [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg",
+      "7.jpg",
+      "8.jpg"
+    ]
+  },
+  {
     "country": "vietnam",
     "folder": "vietnam",
     "flag": "🇻🇳",
