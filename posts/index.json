@@ -1,5 +1,18 @@
 [
   {
+    "slug": "out-of-bound",
+    "title": "Dreamhack out_of_bound",
+    "date": "2026-12-28",
+    "category": "시스템해킹",
+    "section": "wargame",
+    "path": "wargame/시스템해킹/out-of-bound.md",
+    "tags": [
+      "Dreamhack"
+    ],
+    "excerpt": "저 flag를 읽어야 한다.",
+    "readingTime": 5
+  },
+  {
     "slug": "flag-shop",
     "title": "Dreamhack Flag Shop",
     "date": "2026-12-16",
