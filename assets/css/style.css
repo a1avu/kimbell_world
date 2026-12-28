@@ -19,6 +19,11 @@
   --text-on-dark-muted: #bdc6dc;
 
   --accent-gold: #f1c75b;
+  /* 밝은 금색(--accent-gold)은 어두운 배경 전용이다. 양피지(scroll-card.png
+     중앙부 #f9d9a1) 위에서는 대비가 1.18:1까지 떨어져 사실상 보이지 않는다.
+     밝은 배경에 금색 계열 텍스트가 필요하면 이 브론즈를 쓴다 — 5.22:1로
+     WCAG AA를 통과한다. */
+  --accent-bronze: #7a4f1d;
   --accent-mint: #49d6a7;
   --accent-violet: #8c7cf0;
   --accent-coral: #e97878;
@@ -663,7 +668,7 @@ a {
   margin-top: auto;
   font-family: var(--font-pixel);
   font-size: 11px;
-  color: var(--accent-gold);
+  color: var(--accent-bronze);
 }
 
 /* --- 포스트 모달 ---------------------------------------------------------- */
